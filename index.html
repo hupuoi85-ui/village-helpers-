@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เพื่อนบ้านช่วยได้</title>
+<meta name="claude:search" content="แอปรวมรายชื่อช่างและคนมีฝีมือในหมู่บ้าน เช่น ช่างไฟ ประปา แอร์ ร้านอาหาร ค้นหาตามหมวด ดูเบอร์โทร เวลาเปิดปิด และสถานะรับงานหรือคิวเต็ม มีฟอร์มให้เพื่อนบ้านลงทะเบียนตัวเอง คล้ายสมุดโทรศัพท์ชุมชนหรือแอปหาช่างใกล้บ้าน">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--ink:#17332a;--mut:#5d7469;--line:#d9e4dd;--pri:#15613a;--pri-ink:#fff;--red:#c0272d;--sun:#f4b73a;
+--ok:#1e8a4f;--okbg:#dcf3e5;--busy:#a8670a;--busybg:#fdecc8;--off:#6b7771;--offbg:#e6eae8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c17;--card:#18291f;--ink:#e8f1ec;--mut:#9ab2a5;--line:#2a4034;--pri:#5cc79a;--pri-ink:#0f1c17;--sun:#f4b73a;--ok:#6ee0a4;--okbg:#17432f;--busy:#f4c566;--busybg:#4a3810;--off:#aab6af;--offbg:#26332c}}
+:root[data-theme="dark"]{--bg:#0f1c17;--card:#18291f;--ink:#e8f1ec;--mut:#9ab2a5;--line:#2a4034;--pri:#5cc79a;--pri-ink:#0f1c17;--ok:#6ee0a4;--okbg:#17432f;--busy:#f4c566;--busybg:#4a3810;--off:#aab6af;--offbg:#26332c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#8f1b22,#c0272d);color:#fff;padding:22px 16px 30px;border-bottom:8px solid transparent;border-image:repeating-linear-gradient(45deg,#fff 0 10px,#c0272d 10px 20px,#fff 20px 30px,#15613a 30px 40px) 1}
+header .wrap{position:relative;z-index:1}
+.snow{position:absolute;inset:0;pointer-events:none}.snow i{position:absolute;top:-24px;color:#fff;opacity:.85;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(240px) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.wrap{max-width:640px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.65rem;line-height:1.25}
+header p{margin:0;opacity:.9;font-size:.95rem}
+.search{margin-top:16px;display:flex;gap:8px}
+.search input{flex:1;min-width:0;border:0;border-radius:12px;padding:12px 14px;background:#fff;color:#17332a;font-size:1rem}
+main{padding:14px 16px 90px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.92rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px;color:var(--mut);font-size:.9rem}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:64px;height:64px;border-radius:16px;background:var(--sun);color:#3a2a00;display:grid;place-items:center;font-weight:700;font-size:1.4rem;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.name{font-weight:600;font-size:1.05rem;margin:0}
+.role{color:var(--mut);font-size:.9rem;margin:0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:.82rem;font-weight:600;margin-top:6px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.s-open{background:var(--okbg);color:var(--ok)}.s-busy{background:var(--busybg);color:var(--busy)}.s-off{background:var(--offbg);color:var(--off)}
+.price{margin:10px 0 0;font-weight:600;color:var(--pri)}
+.meta{margin:6px 0 0;font-size:.9rem;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:.82rem}
+.act{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;text-align:center;border-radius:12px;padding:11px;font-weight:600;text-decoration:none;border:1.5px solid var(--pri);cursor:pointer;background:transparent;color:var(--pri)}
+.btn.main{background:var(--pri);color:var(--pri-ink)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--red);color:#fff;border:0;border-radius:99px;padding:14px 20px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+form{padding:18px;display:grid;gap:12px}
+form h2{margin:0;font-size:1.25rem}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:500}
+form input,form select,form textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:.82rem;color:var(--mut);margin:0}
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:4px;border-radius:14px;margin-bottom:12px}
+.tab{border:0;background:transparent;border-radius:10px;padding:10px 6px;font-weight:600;cursor:pointer;color:var(--mut)}
+.tab[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.shop .av{font-size:2rem}
+.items{margin-top:10px;border-top:1px solid var(--line)}
+.it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.ie{font-size:1.6rem;width:36px;text-align:center}
+.ii{flex:1;min-width:0}.ii b{font-weight:500;display:block;font-size:.95rem}.ii span{color:var(--mut);font-size:.85rem}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font-size:1.2rem;font-weight:700;cursor:pointer;line-height:1}
+.step button.plus{background:var(--pri);color:var(--pri-ink)}
+.add{border:1.5px solid var(--pri);background:transparent;color:var(--pri);border-radius:99px;padding:6px 14px;font-weight:600;cursor:pointer}
+.add:disabled{opacity:.4;cursor:default}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);width:min(608px,calc(100% - 32px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;background:var(--pri);color:var(--pri-ink);border:0;border-radius:16px;padding:15px 18px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+#ctotal{font-weight:700;font-size:1.05rem;line-height:1.7}
+:root{--sale:#c2410c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sale:#ff9a66}}:root[data-theme="dark"]{--sale:#ff9a66}
+.ii s{color:var(--mut)}.sale{color:var(--sale);font-style:normal;font-weight:700}
+.pct{background:#c2410c;color:#fff;border-radius:6px;padding:0 6px;font-size:.75rem;font-style:normal;font-weight:600}
+.nw{background:var(--sun);color:#3a2a00;border-radius:6px;padding:0 6px;font-size:.75rem;font-style:normal;font-weight:700}
+#banner{margin-bottom:12px}
+.bn{display:grid;gap:4px;text-align:left;width:100%;border:0;border-radius:16px;padding:16px;color:#fff;cursor:pointer;min-height:96px}
+.bn b{font-size:1.1rem}.bn span{font-size:.92rem}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line)}.dots i.on{background:var(--pri);width:18px}
+.cp{display:flex;gap:8px}.cp input{flex:1;min-width:0;text-transform:uppercase}
+.btn:disabled{opacity:.45;cursor:default}
+.sheet{padding:22px;display:grid;gap:12px;text-align:center}.num{font-size:1.7rem;font-weight:700;letter-spacing:.5px}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+#splash.open{pointer-events:none}
+.cur{position:fixed;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#9f1d24 0 22px,#b3202a 22px 44px);transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.cur.l{left:0;border-right:4px solid var(--sun)}.cur.r{right:0;border-left:4px solid var(--sun)}
+#splash.open .cur.l{transform:translateX(-102%)}#splash.open .cur.r{transform:translateX(102%)}
+.wel{position:relative;background:var(--card);color:var(--ink);border-radius:22px;padding:24px 20px;width:min(380px,100%);text-align:center;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.45);animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
+.wel .big{font-size:3rem;line-height:1}.wel h2{margin:0;font-size:1.4rem;line-height:1.3}.wel p{margin:0;color:var(--mut)}
+#splash.open .wel{opacity:0;transform:scale(.9);transition:.35s}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(20px)}}
+dialog.phone{width:min(420px,100vw);height:min(720px,100dvh);max-height:100dvh;background:linear-gradient(180deg,#14352a,#0b1f18);color:#fff;border-radius:0}
+@media (min-width:480px){dialog.phone{border-radius:24px}}
+.ph{height:100%;min-height:560px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px 40px;gap:6px}
+.phs{opacity:.85}.pav{width:110px;height:110px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:3.4rem;margin:18px 0 6px}
+.pav.r{animation:pl 1.2s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(244,183,58,.6)}100%{box-shadow:0 0 0 28px rgba(244,183,58,0)}}
+.phn{font-size:1.5rem;font-weight:700}.phnum{opacity:.75}.pht{font-size:1.4rem;font-variant-numeric:tabular-nums;margin-top:8px}
+.phb{display:flex;gap:22px;margin-top:auto;align-items:flex-end}
+.cb{width:76px;display:grid;gap:6px;justify-items:center;background:none;border:0;color:#fff;cursor:pointer}
+.cb i{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-size:1.7rem;color:#fff}
+.cb span{font-size:.82rem}.cb.ok i{background:#22a559}.cb.end i{background:#d93025}.cb[aria-pressed="true"] i{background:#fff;color:#111}
+@media (prefers-reduced-motion:reduce){.cur{transition:none}.wel{animation:none}.pav.r{animation:none}}
+</style>
+</head>
+<body>
+<div id="splash" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="cur l"></div><div class="cur r"></div><div class="wel"><div class="big">🎄</div><h2 id="wt">สุขสันต์วันคริสต์มาส 🎅<br>เพื่อนบ้านช่วยได้</h2><p>หาช่างและคนมีฝีมือในหมู่บ้าน สั่งของจากร้านเพื่อนบ้าน ราคาเป็นกันเอง</p><p><b>🎁 โค้ดคริสต์มาส XMAS25 ลด 25 บาท · ผู้ใช้ใหม่ WELCOME30 ลด 30 บาท</b></p><button class="btn main" id="enter">เข้าสู่หมู่บ้าน</button></div></div>
+<header><div class="snow" aria-hidden="true"><i style="left:4%;font-size:14px;animation-duration:7s">❄</i><i style="left:14%;font-size:10px;animation-duration:9s;animation-delay:-3s">❄</i><i style="left:26%;font-size:16px;animation-duration:8s;animation-delay:-5s">❅</i><i style="left:38%;font-size:11px;animation-duration:10s;animation-delay:-1s">❄</i><i style="left:50%;font-size:15px;animation-duration:7.5s;animation-delay:-6s">❅</i><i style="left:61%;font-size:10px;animation-duration:9.5s;animation-delay:-2s">❄</i><i style="left:72%;font-size:14px;animation-duration:8.5s;animation-delay:-4s">❄</i><i style="left:83%;font-size:12px;animation-duration:7s;animation-delay:-7s">❅</i><i style="left:93%;font-size:16px;animation-duration:10s;animation-delay:-3.5s">❄</i></div><div class="wrap">
+<h1>🎄 เพื่อนบ้านช่วยได้</h1>
+<p>สุขสันต์วันคริสต์มาส 🎅 หาช่างและคนมีฝีมือในหมู่บ้าน ราคาเป็นกันเอง</p>
+<div class="search"><input id="q" type="search" placeholder="ค้นหา เช่น ไฟดับ แอร์ ท่อรั่ว" aria-label="ค้นหา"></div>
+</div></header>
+<main><div class="wrap">
+<div class="tabs" role="group" aria-label="เลือกส่วน"><button class="tab" data-t="svc" aria-pressed="true">🔧 ช่างและบริการ</button><button class="tab" data-t="shop" aria-pressed="false">🛒 ร้านค้าในหมู่บ้าน</button></div>
+<div class="chips" id="chips" role="group" aria-label="หมวดหมู่"></div>
+<div class="bar"><label class="sw"><input type="checkbox" id="onlyOpen"> แสดงเฉพาะคนที่รับงานอยู่</label><span id="count"></span></div>
+<div id="list"></div>
+<div id="banner" hidden></div>
+<div class="chips" id="schips" hidden></div>
+<div id="shops" hidden></div>
+</div></main>
+<button class="fab" id="add">+ ลงทะเบียนเป็นช่าง</button>
+
+<dialog id="dlg"><form id="f" method="dialog">
+<h2>ลงทะเบียนเป็นช่างในหมู่บ้าน</h2>
+<label>ชื่อ<input name="name" required></label>
+<div class="row">
+<label>หมวดหมู่<select name="cat" id="catSel"></select></label>
+<label>เบอร์โทร<input name="phone" type="tel" inputmode="tel" required placeholder="08x-xxx-xxxx"></label>
+</div>
+<label>ราคาเริ่มต้น (บาท)<input name="price" type="number" min="0" inputmode="numeric" placeholder="เช่น 300"></label>
+<label>งานที่ทำได้<input name="skills" required placeholder="คั่นด้วยจุลภาค เช่น ซ่อมปลั๊ก, เดินสายไฟ"></label>
+<label>ที่อยู่ในหมู่บ้าน<input name="addr" placeholder="เช่น บ้านเลขที่ 45 ซอย 3"></label>
+<div class="row">
+<label>เปิดรับงาน<input name="from" type="time" value="08:00"></label>
+<label>ปิดรับงาน<input name="to" type="time" value="17:00"></label>
+</div>
+<label>สถานะตอนนี้<select name="status"><option value="open">รับงานอยู่</option><option value="busy">มีคิว (รอสักครู่)</option><option value="off">วันนี้ไม่รับงาน</option></select></label>
+<label>รูปภาพ (ไม่บังคับ)<input name="photo" type="file" accept="image/*"></label>
+<p class="note">ข้อมูลนี้เป็นต้นแบบ รายชื่ออยู่ในหน้านี้ชั่วคราวและจะหายเมื่อปิดหน้า</p>
+<div class="act"><button class="btn" value="cancel" type="button" id="cancel">ยกเลิก</button><button class="btn main" type="submit">บันทึก</button></div>
+</form></dialog>
+
+<dialog id="callscr" class="phone" aria-label="หน้าจอโทร"><div class="ph"><div class="phs" id="phs"></div><div class="pav" id="pav">👤</div><div class="phn" id="phn"></div><div class="phnum" id="phnum"></div><div class="pht" id="pht" role="timer">00:00</div><div class="phb" id="phb"></div></div></dialog>
+<dialog id="calld"><div class="sheet"><div style="font-size:2.4rem">📞</div><b id="cname"></b><div class="num" id="cnum"></div><button class="btn main" type="button" id="csim">📞 โทร</button><button class="btn" type="button" id="ccopy">คัดลอกเบอร์</button><p class="note" id="cmsg2"></p><button class="btn" type="button" id="cclose2">ปิด</button></div></dialog>
+<button class="cartbar" id="cartbar" hidden></button>
+<dialog id="cdlg"><form id="cf" method="dialog">
+<h2>ตะกร้าของคุณ</h2>
+<div id="clines"></div>
+<div class="cp"><input id="ccode" placeholder="ใส่โค้ดส่วนลด" autocapitalize="characters" aria-label="โค้ดส่วนลด"><button type="button" class="btn" id="capply" style="flex:none;padding:10px 16px">ใช้โค้ด</button></div>
+<div id="cmsg" class="note"></div><div id="cwal" class="chips"></div>
+<div id="ctotal"></div>
+<div class="row"><label>ชื่อ<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" inputmode="tel" required></label></div>
+<label>บ้านเลขที่ / ซอย<input name="addr" required placeholder="เช่น บ้านเลขที่ 45 ซอย 3"></label>
+<div class="row"><label>รับของ<select name="way"><option>ส่งถึงบ้าน</option><option>มารับเองที่ร้าน</option></select></label><label>จ่ายเงิน<select name="pay"><option>เงินสดตอนรับของ</option><option>สแกนจ่าย (พร้อมเพย์ QR)</option></select></label></div>
+<label>หมายเหตุถึงร้าน<input name="note" placeholder="เช่น ไข่เบอร์ 2 ขอบคุณค่ะ"></label>
+<p class="note">ต้นแบบทดลอง: ยังไม่ได้ส่งคำสั่งซื้อไปที่ร้านจริง</p>
+<div class="act"><button class="btn" type="button" id="cclose">กลับไปเลือกของ</button><button class="btn main" type="submit">สั่งซื้อ</button></div>
+</form>
+<div id="cdone" hidden style="padding:22px;display:grid;gap:10px"></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const CATS=["ไฟฟ้า","ประปา","แอร์","ซ่อมทั่วไป","อาหาร","ดูแลบ้าน/สวน"];
+const ST={open:"รับงานอยู่",busy:"มีคิว",off:"วันนี้ไม่รับงาน"};
+let data=[
+{n:"ลุงสมชาย ใจดี",c:"ไฟฟ้า",p:"081-234-5678",a:"บ้านเลขที่ 12 ซอย 1",s:["ไฟรั่ว","ไฟดับ","เปลี่ยนเบรกเกอร์","เดินสายไฟ"],f:"07:00",t:"18:00",st:"open",note:"อดีตช่างไฟการไฟฟ้า 30 ปี"},
+{n:"พี่นิดา แสนสุข",c:"แอร์",p:"082-345-6789",a:"บ้านเลขที่ 88 ซอย 4",s:["ล้างแอร์","เติมน้ำยา","ซ่อมแอร์ไม่เย็น"],f:"09:00",t:"17:00",st:"busy",note:"คิวว่างอีกประมาณ 2 วัน"},
+{n:"ลุงบุญมี ทองดี",c:"ประปา",p:"083-456-7890",a:"บ้านเลขที่ 31 ซอย 2",s:["ท่อรั่ว","ปั๊มน้ำ","ก๊อกน้ำ","ชักโครก"],f:"06:30",t:"19:00",st:"open",note:"มาไวภายใน 30 นาที"},
+{n:"ป้าแดง ครัวบ้านสวน",c:"อาหาร",p:"084-567-8901",a:"บ้านเลขที่ 5 หน้าหมู่บ้าน",s:["ข้าวแกง","อาหารตามสั่ง","รับทำอาหารงานเลี้ยง"],f:"06:00",t:"14:00",st:"open",note:"สั่งล่วงหน้าได้"},
+{n:"ลุงประสิทธิ์ ช่างไม้",c:"ซ่อมทั่วไป",p:"085-678-9012",a:"บ้านเลขที่ 57 ซอย 5",s:["ซ่อมประตู","ซ่อมเฟอร์นิเจอร์","ทาสี","ซ่อมรั้ว"],f:"08:00",t:"16:00",st:"off",note:"พักผ่อน กลับมารับงานพรุ่งนี้"},
+{n:"น้าวิชัย จัดสวน",c:"ดูแลบ้าน/สวน",p:"086-789-0123",a:"บ้านเลขที่ 22 ซอย 3",s:["ตัดหญ้า","ตัดแต่งต้นไม้","รดน้ำเวลาไม่อยู่บ้าน"],f:"07:00",t:"15:00",st:"open",note:"ดูแลบ้านให้ตอนไปเที่ยวได้"}];
+let cat="ทั้งหมด",img=null;
+const EM={"ไฟฟ้า":"⚡","ประปา":"💧","แอร์":"❄️","ซ่อมทั่วไป":"🔨","อาหาร":"🍲","ดูแลบ้าน/สวน":"🌿"};
+const BG={"ไฟฟ้า":"#f7cf72","ประปา":"#9ccbf0","แอร์":"#a5e2da","ซ่อมทั่วไป":"#dcc3a4","อาหาร":"#f5ac96","ดูแลบ้าน/สวน":"#b6e3a6"};
+const SEED={
+"ไฟฟ้า":["m|ลุงสมศักดิ์ มั่นคง|ไฟรั่ว,ปลั๊กไหม้,ติดตั้งโคมไฟ","f|พี่อรุณี สว่างใจ|เปลี่ยนหลอดไฟ,ติดสวิตช์,ซ่อมพัดลม","m|ตาวิเชียร ศรีทอง|ตรวจระบบไฟบ้าน,ต่อสายดิน","m|น้าธนา ไฟแรง|กล้องวงจรปิด,กริ่งประตู,ไฟโซลาร์","m|พี่ณัฐพล ใจเย็น|ซ่อมทีวี,ตู้เย็น,เครื่องซักผ้า","f|ป้าสมหมาย|หม้อหุงข้าว,เตารีด,กาต้มน้ำ","m|ลุงเฉลิม บุญมา|ไฟตกบ่อย,เปลี่ยนเบรกเกอร์","m|น้องภานุ|เครื่องทำน้ำอุ่น,ปั๊มน้ำไฟฟ้า","f|พี่จิราพร|เดินสายต่อเติมห้อง,ไฟสวน"],
+"ประปา":["m|ตาสุรศักดิ์ น้ำใส|ท่อตัน,ท่อแตก,ล้างถังเก็บน้ำ","m|พี่อนันต์ ช่างน้ำ|ซ่อมชักโครก,สายฉีด,ก๊อกน้ำ","m|ลุงมานพ|ปั๊มน้ำไม่ทำงาน,ถังแรงดัน","f|พี่วิภา|เครื่องกรองน้ำ,ติดตั้งฝักบัว","m|น้าชาติชาย|ล้างท่อระบายน้ำ,บ่อดักไขมัน","m|ลุงทวี|หลังคารั่ว,รางน้ำฝน","m|พี่กิตติ|ซ่อมถังบำบัด,ท่อใต้ดิน","f|ป้าลำไย|ติดตั้งอ่างล้างจาน,ซิงค์","m|น้องปฏิภาณ|เปลี่ยนสายน้ำดี,วาล์วน้ำ"],
+"แอร์":["m|ลุงสมบัติ เย็นใจ|ล้างแอร์,เติมน้ำยา","f|พี่ปรียา|แอร์ไม่เย็น,น้ำหยด","m|ตาประสาท|ย้ายแอร์,ติดตั้งแอร์ใหม่","m|พี่ศุภชัย|เปลี่ยนคอมเพรสเซอร์,แผงควบคุม","m|น้าเกรียงศักดิ์|ล้างแอร์ใหญ่,ซ่อมคอยล์","f|ป้าเพ็ญศรี|แนะนำขนาดแอร์,ล้างตู้เย็น","m|น้องกฤษณะ|เช็กแอร์ก่อนหน้าร้อน","m|ลุงวิรัตน์|แอร์รถยนต์,เติมน้ำยา","f|พี่ศิริพร|ล้างแอร์ราคาเหมา,ซ่อมรีโมท"],
+"ซ่อมทั่วไป":["m|ตาสมาน ฝีมือดี|ซ่อมประตู,หน้าต่าง,บานพับ","f|พี่รัตนา|ซ่อมม่าน,ซ่อมโซฟา","m|ลุงอุดม|ทาสีบ้าน,ฉาบผนังร้าว","m|พี่สมพร|ประกอบเฟอร์นิเจอร์,ติดชั้นวาง","m|น้าบุญเลิศ|ซ่อมรั้ว,เชื่อมเหล็ก","m|ลุงสุนทร|ปูกระเบื้อง,ซ่อมพื้น","f|ยายทองคำ|เย็บผ้า,ซ่อมเสื้อผ้า,ปักชื่อ","m|พี่ธีระ|ซ่อมจักรยาน,มอเตอร์ไซค์เบื้องต้น","m|น้องอนุชา|ติดมุ้งลวด,เปลี่ยนกุญแจ"],
+"อาหาร":["f|พี่มะลิ ครัวใจดี|อาหารตามสั่ง,ข้าวกล่อง","f|ยายบัวผัน|ขนมไทย,ขนมหวานโบราณ","m|ลุงสุข ก๋วยเตี๋ยว|ก๋วยเตี๋ยวเรือ,เย็นตาโฟ","f|ป้าพร ส้มตำ|ส้มตำ,ไก่ย่าง,ลาบ","f|พี่แพรวา|เค้กบ้าน,คุกกี้,รับทำตามสั่ง","m|ตาเกษม|โจ๊ก,ปาท่องโก๋,กาแฟโบราณ","f|น้าสายใจ|แกงถุง,น้ำพริก,ผักสด","f|พี่ดวงใจ|อาหารเจ,น้ำสมุนไพร","m|น้าสมศักดิ์|หมูปิ้ง,ข้าวเหนียว,ไส้กรอก"],
+"ดูแลบ้าน/สวน":["m|ตาจำเริญ|ตัดหญ้า,จัดสวน,ปลูกไม้ประดับ","f|ป้าอำไพ|ดูแลผู้สูงอายุ,เฝ้าบ้าน","f|พี่ศศิธร|รับเลี้ยงเด็กรายวัน,รับส่งเด็ก","m|ลุงสมคิด|ตัดต้นไม้ใหญ่,กำจัดปลวก","f|ยายสำลี|รดน้ำต้นไม้,เลี้ยงสัตว์ตอนไม่อยู่บ้าน","m|พี่ภัทร|ล้างรถ,ล้างลานจอดรถ","f|พี่นงนุช|ทำความสะอาดบ้าน,ซักรีด","m|น้าอรรถพล|ฉีดน้ำแรงดันสูง,ล้างหลังคา","m|ตาเลิศ|ระบบรดน้ำอัตโนมัติ,สปริงเกอร์"]};
+const HRS=[["07:00","18:00"],["08:00","17:00"],["09:00","20:00"],["06:30","15:00"]];
+const NT=["","มาไวภายใน 30 นาที","โทรนัดล่วงหน้าได้","ประเมินราคาฟรี"];
+data.forEach((d,i)=>{d.g=["m","f","m","f","m","m"][i]});
+let k=0;
+Object.entries(SEED).forEach(([c,L])=>L.forEach(x=>{const[g,n,s]=x.split("|");k++;const st=["open","open","busy","open","off"][k%5],h=HRS[k%4];
+ data.push({n,c,g,p:`08${k%10}-${100+(k*37)%900}-${1000+(k*791)%9000}`,a:`บ้านเลขที่ ${3+(k*7)%90} ซอย ${1+k%6}`,s:s.split(","),f:h[0],t:h[1],st,note:st==="off"?"พักผ่อน กลับมารับงานพรุ่งนี้":st==="busy"?"คิวว่างอีก 1–2 วัน":NT[k%4]})}));
+const PR={"ไฟฟ้า":[200,50,"ครั้ง"],"ประปา":[200,50,"ครั้ง"],"แอร์":[400,100,"เครื่อง"],"ซ่อมทั่วไป":[150,50,"ครั้ง"],"อาหาร":[35,5,"จาน"],"ดูแลบ้าน/สวน":[250,50,"ครั้ง"]};
+function priceText(d){const r=PR[d.c]||[200,50,"ครั้ง"],h=[...d.n].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+ const p=d.price||r[0]+r[1]*(h%4);return `เริ่มต้น ${p.toLocaleString("th-TH")} บาท/${r[2]}`}
+function face(d){
+ const h=[...d.n].reduce((a,ch)=>a+ch.charCodeAt(0),0),old=/^(ลุง|ตา|ป้า|ยาย)/.test(d.n),f=d.g==="f";
+ const skin=["#f3c9a5","#e6b48a","#cf9468","#b07a50"][h%4],hair=old?"#d9d9d9":["#1b1b1f","#2d1e16","#3b2a1c"][h%3],
+ shirt=["#1f5c46","#3b6ea5","#b5483a","#6a4c93","#d98e04","#2f7f86"][(h>>2)%6],
+ back=f?`<path d="M19 28c0-12 6-18 13-18s13 6 13 18v16H19z" fill="${hair}"/>`:"",
+ front=f?`<path d="M21 27c1-9 6-12 11-12s10 3 11 12c-4-4-8-6-11-6s-7 2-11 6z" fill="${hair}"/>`:`<path d="M20 27c0-12 7-16 12-16s12 4 12 16c-3-6-7-8-12-8s-9 2-12 8z" fill="${hair}"/>`,
+ gl=(old||h%3===0)?`<g fill="none" stroke="#333" stroke-width="1"><circle cx="28" cy="29" r="3.6"/><circle cx="36" cy="29" r="3.6"/><path d="M31.6 29h.8"/></g>`:"",
+ hat=d.c==="ดูแลบ้าน/สวน"&&!f?`<path d="M16 22h32l-3 3H19z" fill="#d8b45a"/><path d="M22 22c0-8 20-8 20 0z" fill="#e8c76a"/>`:"";
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${BG[d.c]||"#ddd"}"/>${back}<path d="M6 64c2-14 14-19 26-19s24 5 26 19z" fill="${shirt}"/><rect x="28" y="37" width="8" height="9" rx="3" fill="${skin}"/><ellipse cx="32" cy="28" rx="11" ry="13" fill="${skin}"/>${front}${hat}<circle cx="28" cy="29" r="1.2" fill="#222"/><circle cx="36" cy="29" r="1.2" fill="#222"/><path d="M28.5 35q3.5 3 7 0" fill="none" stroke="#8a4b3a" stroke-width="1.2" stroke-linecap="round"/>${gl}</svg>`;
+ return "data:image/svg+xml,"+encodeURIComponent(svg)}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function chips(){$("#chips").innerHTML=["ทั้งหมด",...CATS].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),oo=$("#onlyOpen").checked;
+  const r=data.filter(d=>(cat==="ทั้งหมด"||d.c===cat)&&(!oo||d.st==="open")&&(!q||(d.n+d.c+d.s.join(" ")+d.a).toLowerCase().includes(q)));
+  r.sort((a,b)=>["open","busy","off"].indexOf(a.st)-["open","busy","off"].indexOf(b.st));
+  $("#count").textContent=r.length+" ราย";
+  $("#list").innerHTML=r.length?r.map(d=>`<article class="card"><div class="top">
+  <div class="av"><img src="${d.img||face(d)}" alt="รูปของ ${esc(d.n)}"></div>
+  <div class="info"><h3 class="name">${esc(d.n)}</h3><p class="role">${EM[d.c]} ${esc(d.c)}</p><span class="badge s-${d.st}">${ST[d.st]}</span></div></div>
+  <p class="price">${priceText(d)}</p><p class="meta">เวลา ${d.f}–${d.t} น.${d.a?" · "+esc(d.a):""}${d.note?"<br>"+esc(d.note):""}</p>
+  <div class="tags">${d.s.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+  <div class="act"><button class="btn main" data-call="${esc(d.p)}|${esc(d.n)}" ${d.st==="off"?"disabled":""}>📞 โทร ${esc(d.p)}</button></div></article>`).join(""):`<div class="empty">ยังไม่พบรายชื่อที่ตรงกับที่ค้นหา<br>ลองเปลี่ยนหมวดหมู่ หรือชวนเพื่อนบ้านมาลงทะเบียน</div>`;
+}
+$("#chips").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;chips();render()}};
+$("#q").oninput=render;$("#onlyOpen").onchange=render;
+$("#catSel").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
+$("#add").onclick=()=>$("#dlg").showModal();
+$("#cancel").onclick=()=>$("#dlg").close();
+document.querySelector('input[name=photo]').onchange=e=>{const f=e.target.files[0];if(!f){img=null;return}const r=new FileReader();r.onload=()=>img=r.result;r.readAsDataURL(f)};
+$("#f").onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+  data.unshift({n:v.name,c:v.cat,p:v.phone,a:v.addr,s:v.skills.split(/[,،]/).map(x=>x.trim()).filter(Boolean),f:v.from,t:v.to,st:v.status,note:"",img,price:v.price?+v.price:null});
+  e.target.reset();img=null;$("#dlg").close();cat="ทั้งหมด";chips();render()};
+const SH=[
+{c:"ของแห้ง",n:"ร้านของชำป้าสมใจ",e:"🛒",bg:"#f7cf72",o:"ป้าสมใจ",p:"087-111-2233",st:"open",f:"06:00",t:"21:00",d:"ส่งถึงบ้านฟรีในหมู่บ้าน",it:[["🥚","ไข่ไก่ 10 ฟอง",48],["🥛","นมจืด 1 ลิตร",58],["💧","น้ำดื่ม 12 ขวด",55],["🍚","ข้าวสาร 5 กก.",165],["🛢️","น้ำมันพืช 1 ลิตร",62],["🍜","บะหมี่กึ่งสำเร็จรูป 10 ซอง",70],["🧻","ทิชชู่ 6 ม้วน",55]]},
+{c:"ของหวาน",n:"ร้านไอติมลุงหนวด",e:"🍦",bg:"#f5ac96",o:"ลุงหนวด",p:"087-222-3344",st:"open",f:"10:00",t:"20:00",d:"ส่งถึงบ้านในหมู่บ้าน สั่ง 3 ชิ้นขึ้นไป",it:[["🍦","ไอติมกะทิ",15],["🍫","ไอติมช็อกโกแลต",20],["🥥","ไอติมมะพร้าวอ่อน",25],["🍓","ไอติมสตรอว์เบอร์รี่ ถ้วย",30],["🍨","ไอศกรีม 1 ลิตร (วานิลา)",120],["🍧","น้ำแข็งใสรวมมิตร",35]]},
+{c:"ของหวาน",n:"ร้านขนมยายบัว",e:"🍰",bg:"#f4c2d7",o:"ยายบัว",p:"087-333-4455",st:"busy",f:"08:00",t:"17:00",d:"ออเดอร์เยอะ ส่งช้ากว่าปกติประมาณ 30 นาที",it:[["🍰","เค้กกล้วยหอม ชิ้น",45],["🍮","ขนมตะโก้",20],["🍡","ลูกชุบ 6 ลูก",40],["🍪","คุกกี้เนย ถุง",50],["🥮","ทองหยิบ กล่อง",60],["🍩","โดนัทโฮมเมด",15]]},
+{c:"ร้านน้ำ",n:"ร้านนมสดพี่แพท",e:"🥛",bg:"#bfe3f5",o:"พี่แพท",p:"087-444-5566",st:"open",f:"07:00",t:"19:00",d:"ส่งถึงบ้านฟรี ฝากเลิกขวดแก้วได้",it:[["🥛","นมสดพาสเจอร์ไรซ์ 1 ลิตร",65],["🥛","นมจืดขวดเล็ก",15],["🍶","โยเกิร์ตธรรมชาติ ถ้วย",25],["🧃","นมเปรี้ยว",12],["🥤","นมถั่วเหลือง",18],["🥚","ไข่ไก่ฟาร์ม 10 ฟอง",50]]},
+{c:"ของสด",n:"ผักผลไม้ป้าแดง",e:"🥬",bg:"#b6e3a6",o:"ป้าแดง",p:"087-555-6677",st:"open",f:"06:00",t:"12:00",d:"ผักสดจากสวน ส่งรอบเช้า",it:[["🥬","ผักบุ้ง 1 มัด",10],["🥒","แตงกวา 1 กก.",30],["🍅","มะเขือเทศ 1 กก.",35],["🍌","กล้วยหอม 1 หวี",35],["🥭","มะม่วงน้ำดอกไม้ 1 กก.",60],["🍋","มะนาว 5 ลูก",15]]},
+{c:"ร้านน้ำ",n:"ร้านน้ำและแก๊สลุงชัย",e:"🚰",bg:"#9ccbf0",o:"ลุงชัย",p:"087-666-7788",st:"busy",f:"08:00",t:"17:00",d:"ส่งถึงบ้าน ช่วยยกถังขึ้นชั้น 2 ได้",it:[["🚰","น้ำดื่มถัง 20 ลิตร",40],["🔥","แก๊สหุงต้ม 15 กก. (เปลี่ยนถัง)",400],["🧊","น้ำแข็งก้อน ถุง",20],["💧","น้ำดื่มแพ็ก 6 ขวดใหญ่",50]]},
+{c:"ของสด",n:"ร้านหมูสดลุงเอก",e:"🥩",bg:"#f1a1a1",o:"ลุงเอก",p:"088-111-2200",st:"open",f:"05:30",t:"11:00",d:"หมูสดใหม่ทุกเช้า ส่งก่อนเที่ยง",it:[["🥩","หมูสามชั้น 1 กก.",180],["🍖","หมูบด 500 กรัม",85],["🍗","ไก่สดทั้งตัว",120],["🥓","สันคอหมู 1 กก.",190],["🐟","ปลาทู 1 กก.",90],["🦴","กระดูกหมูต้มซุป 1 กก.",70]]},
+{c:"ของสด",n:"อาหารทะเลสดพี่หน่อย",e:"🦐",bg:"#9fd3e6",o:"พี่หน่อย",p:"088-222-3311",st:"busy",f:"06:00",t:"14:00",d:"ของมาใหม่ทุกเช้า แช่น้ำแข็งส่งถึงบ้าน",it:[["🦐","กุ้งขาว 1 กก.",220],["🦑","ปลาหมึกกล้วย 1 กก.",260],["🐚","หอยแมลงภู่ 1 กก.",60],["🐟","ปลากะพงทั้งตัว",180],["🦀","ปูม้า 1 กก.",350]]},
+{c:"ของแห้ง",n:"ข้าวสารเครื่องปรุงยายนวล",e:"🌾",bg:"#ecd9a0",o:"ยายนวล",p:"088-333-4422",st:"open",f:"07:00",t:"18:00",d:"ส่งฟรีเมื่อซื้อครบ 200 บาท",it:[["🍚","ข้าวหอมมะลิ 5 กก.",190],["🥜","ถั่วลิสง 500 กรัม",35],["🌶️","พริกแห้ง 100 กรัม",30],["🍬","น้ำตาลทราย 1 กก.",28],["🧂","เกลือป่น 1 กก.",12],["🥫","น้ำปลา 700 มล.",35]]},
+{c:"ของฝาก",n:"OTOP ภูมิปัญญาบ้านลุงแสง",e:"🧹",bg:"#d9b88a",o:"ลุงแสง",p:"088-123-4455",st:"open",f:"08:00",t:"17:00",d:"สินค้า OTOP ฝีมือชาวบ้าน ทำใหม่ทุกชิ้น ห่อกันกระแทกให้",it:[["🧹","ไม้กวาดสลาก ด้ามยาว",120],["🧹","ไม้กวาดสลาก ด้ามสั้น",70],["🧹","ไม้กวาดสลาก เซ็ตคู่ ยาว+สั้น",170],["🥥","กระบวยตักน้ำกะลามะพร้าว",60],["🥄","กระบวยตักน้ำ ด้ามไม้ไผ่ ใหญ่",90],["🧺","กระด้งไม้ไผ่สานลาย 40 ซม.",250],["🎁","เซ็ตของใช้ OTOP ของฝาก",350]]},
+{c:"ของฝาก",n:"ของฝากบ้านสวน",e:"🎁",bg:"#f7cf72",o:"พี่นุ่น",p:"088-444-5533",st:"open",f:"09:00",t:"18:00",d:"จัดกล่องของฝากให้ ห่อของขวัญได้",it:[["🍌","กล้วยฉาบ ถุง",35],["🌶️","น้ำพริกแกงใต้ กระปุก",45],["🍯","น้ำผึ้งแท้ 250 มล.",150],["🥥","ขนมมะพร้าวกรอบ",40],["🍘","ข้าวเกรียบกุ้ง กล่อง",60],["🎁","กล่องของฝากรวมมิตร",290]]},
+{c:"ของฝาก",n:"ผลิตภัณฑ์ชุมชนบ้านเรา",e:"🧺",bg:"#d9c4f0",o:"ป้าอ้อย",p:"088-777-1100",st:"open",f:"08:00",t:"17:00",d:"ฝีมือกลุ่มแม่บ้านในหมู่บ้าน",it:[["🧼","สบู่สมุนไพร ก้อน",35],["🧺","ตะกร้าสานมือ",120],["🧣","ผ้าขาวม้า ผืน",150],["🕯️","เทียนหอมกลิ่นตะไคร้",60],["🌿","ยาหม่องสมุนไพร",40]]},
+{c:"ของฝาก",n:"ลำไยอบแห้งสวนป้าอ้อย",e:"🌰",bg:"#f0c27a",o:"ป้าอ้อย",p:"088-555-6644",st:"open",f:"08:00",t:"18:00",d:"อบเองจากสวนในหมู่บ้าน จัดกล่องของฝากได้",it:[["🌰","ลำไยอบแห้งเนื้อทอง 250 กรัม",80],["🌰","ลำไยอบแห้งเนื้อทอง 500 กรัม",150],["🌰","ลำไยอบแห้งเนื้อทอง 1 กก.",280],["🌰","ลำไยอบแห้งมีเปลือก 1 กก.",120],["🎁","กล่องของฝากลำไยอบแห้ง ผูกริบบิ้น",200],["🍵","ชาลำไยแดง ถุง",90]]},
+{c:"ร้านน้ำ",n:"ชานมและกาแฟคุณแป้ง",e:"🧋",bg:"#e3c8a8",o:"คุณแป้ง",p:"088-666-7755",st:"open",f:"08:00",t:"20:00",d:"ส่งถึงบ้านใน 20 นาที หวานน้อยได้",it:[["🧋","ชาไทยเย็น",35],["🍵","ชาเขียวนม",40],["☕","กาแฟเย็น",40],["🍫","โกโก้เย็น",40],["🍋","มะนาวโซดา",30],["🥤","สมูทตี้ผลไม้รวม",50]]},
+{c:"ร้านอาหาร",n:"หมูกระทะเฮียหมี",e:"🔥",bg:"#f5a77a",o:"เฮียหมี",p:"088-777-8866",st:"open",f:"16:00",t:"23:00",d:"ส่งเป็นเซ็ตพร้อมเตา (มัดจำเตา 100 บาท)",it:[["🔥","ชุดหมูกระทะ 2 คน",299],["🔥","ชุดหมูกระทะ 4 คน",549],["🥩","หมูสไลด์ ถาดใหญ่",99],["🥬","ผักสดรวม ชุด",40],["🍜","วุ้นเส้นและเส้นหมี่",25],["🌶️","น้ำจิ้มแจ่ว",20]]},
+{c:"ร้านอาหาร",n:"ชาบูหม้อไฟบ้านเรา",e:"🍲",bg:"#f2b8b8",o:"พี่ต้น",p:"088-888-9977",st:"busy",f:"15:00",t:"22:00",d:"ชุดชาบูพร้อมหม้อและน้ำซุป คิวส่งยาวนิดหน่อย",it:[["🍲","ชุดชาบู 1 คน",159],["🍲","ชุดชาบู 2 คน",299],["🥩","เนื้อวัวสไลด์ จาน",119],["🍡","ลูกชิ้นรวม จาน",69],["🍄","เห็ดและผักรวม ชุด",45],["🌶️","น้ำซุปหม่าล่า",49]]},
+{c:"ร้านอาหาร",n:"ครัวป้าพร ส้มตำไก่ย่าง",e:"🍗",bg:"#f7d27a",o:"ป้าพร",p:"088-999-0088",st:"open",f:"10:00",t:"20:00",d:"ย่างสดใหม่ทุกวัน สั่งล่วงหน้า 30 นาที",it:[["🥗","ส้มตำไทย",40],["🍗","ไก่ย่าง ครึ่งตัว",90],["🍖","คอหมูย่าง",70],["🍚","ข้าวเหนียว ห่อ",10],["🥣","ลาบหมู",60]]}];
+const cart={};let tab="svc",scat="ทั้งหมด",flt="",coupon=null,bi=0;
+const pr=it=>it[3]||it[2];
+[["หมูกระทะเฮียหมี","ชุดหมูกระทะ 2 คน",249],["ชาบูหม้อไฟบ้านเรา","ชุดชาบู 2 คน",259],["ร้านไอติมลุงหนวด","ไอติมกะทิ",10],["ผักผลไม้ป้าแดง","มะม่วงน้ำดอกไม้ 1 กก.",45],["ร้านของชำป้าสมใจ","ไข่ไก่ 10 ฟอง",42],["ชานมและกาแฟคุณแป้ง","ชาไทยเย็น",25],["OTOP ภูมิปัญญาบ้านลุงแสง","ไม้กวาดสลาก เซ็ตคู่ ยาว+สั้น",140],["อาหารทะเลสดพี่หน่อย","กุ้งขาว 1 กก.",190]].forEach(([a,b,p])=>{const t=(SH.find(s=>s.n===a)||{it:[]}).it.find(x=>x[1]===b);if(t)t[3]=p});
+[["ลำไยอบแห้งสวนป้าอ้อย","กล่องของฝากลำไยอบแห้ง ผูกริบบิ้น"],["OTOP ภูมิปัญญาบ้านลุงแสง","กระบวยตักน้ำกะลามะพร้าว"],["ชานมและกาแฟคุณแป้ง","สมูทตี้ผลไม้รวม"],["ร้านขนมยายบัว","ทองหยิบ กล่อง"],["ชาบูหม้อไฟบ้านเรา","น้ำซุปหม่าล่า"]].forEach(([a,b])=>{const t=(SH.find(s=>s.n===a)||{it:[]}).it.find(x=>x[1]===b);if(t)t[4]=1});
+const CP={XMAS25:{d:"สุขสันต์คริสต์มาส ลด 25 บาท (ครบ 150)",off:25,min:150},NEIGHBOR:{d:"ลด 10% สูงสุด 50 บาท (ครบ 100)",pct:10,max:50,min:100},WELCOME30:{d:"ลด 30 บาท (ครบ 200)",off:30,min:200},COOLDAY:{d:"ลด 15% ของหวาน/ร้านน้ำ สูงสุด 40 บาท",pct:15,max:40,min:50,cats:["ของหวาน","ร้านน้ำ"]}};
+function elig(){return Object.entries(cart).reduce((a,[k,n])=>{const[s,i]=k.split("-"),sh=SH[s];return(!coupon.cats||coupon.cats.includes(sh.c))?a+pr(sh.it[i])*n:a},0)}
+function disc(){if(!coupon)return 0;const e=elig();if(total()<coupon.min||!e)return 0;const v=coupon.pct?Math.round(e*coupon.pct/100):coupon.off;return Math.min(v,coupon.max||v,e)}
+const net=()=>total()-disc();
+function applyCode(c){c=(c||"").trim().toUpperCase();const o=CP[c],m=$("#cmsg");
+ if(!o){coupon=null;m.textContent=c?"ไม่พบโค้ดนี้ ลองตรวจตัวสะกดอีกครั้ง":""}
+ else{coupon={...o,code:c};m.textContent=total()<o.min?`โค้ดนี้ใช้ได้เมื่อซื้อครบ ${o.min} บาท`:disc()?`ใช้โค้ด ${c} แล้ว ลด ${disc()} บาท 🎉`:"โค้ดนี้ใช้กับสินค้าในตะกร้าไม่ได้"}
+ renderCart();cartBar()}
+const BN=[{t:"🎄 สุขสันต์วันคริสต์มาส",s:"ใช้โค้ด XMAS25 ลด 25 บาท เมื่อซื้อครบ 150 · ของฝากและขนมเหมาะเป็นของขวัญ",bg:"linear-gradient(135deg,#15613a,#0e4a2b)",q:"ของฝาก"},{t:"🔥 ลดแรงประจำสัปดาห์",s:"หมูกระทะ 2 คน 249.- · ชาบู 2 คน 259.- · ไอติมกะทิ 10.- · แตะเพื่อดูทั้งหมด",bg:"linear-gradient(135deg,#9a3412,#c2410c)",f:"sale"},{t:"🆕 ของเข้าใหม่",s:"กล่องของฝากลำไยอบแห้ง · กระบวยกะลา · สมูทตี้ผลไม้รวม · แตะเพื่อดูทั้งหมด",bg:"linear-gradient(135deg,#1f5c46,#2f7f86)",f:"new"},{t:"🎟️ โค้ดส่วนลดสำหรับเพื่อนบ้าน",s:"WELCOME30 ลด 30 บาท · NEIGHBOR ลด 10% · COOLDAY ลด 15% ของหวาน/ร้านน้ำ — ใส่ในตะกร้าได้เลย",bg:"linear-gradient(135deg,#8f1b22,#c0272d)"},{t:"🧹 สินค้า OTOP ฝีมือชาวบ้าน",s:"ไม้กวาดสลาก กระบวยกะลา กระด้งสานลาย ช่วยกันอุดหนุนคนในหมู่บ้าน",bg:"linear-gradient(135deg,#7a4a1c,#a8672a)",q:"OTOP"}];const SC=["ของสด","ของแห้ง","ของหวาน","ของฝาก","ร้านน้ำ","ร้านอาหาร"];
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((a,[k,n])=>{const[s,i]=k.split("-");return a+pr(SH[s].it[i])*n},0);
+function cartBar(){const n=cnt(),b=$("#cartbar");b.hidden=!(tab==="shop"&&n>0);b.innerHTML=`<span>🛒 ดูตะกร้า ${n} ชิ้น</span><span>${net()} บาท</span>`}
+function renderShops(){const q=$("#q").value.trim().toLowerCase();
+ $("#schips").innerHTML=`<button class="chip" aria-pressed="${flt==="sale"}" data-f="sale">🏷️ ลดราคา</button><button class="chip" aria-pressed="${flt==="new"}" data-f="new">🆕 ของเข้าใหม่</button>`+["ทั้งหมด",...SC].map(c=>`<button class="chip" aria-pressed="${c===scat}" data-c="${c}">${c}</button>`).join("");
+ const r=SH.map((s,si)=>({s,si})).filter(({s})=>(!flt||s.it.some(x=>flt==="sale"?x[3]:x[4]))&&(scat==="ทั้งหมด"||s.c===scat)&&(!q||(s.n+s.it.map(x=>x[1]).join(" ")).toLowerCase().includes(q)));
+ $("#shops").innerHTML=r.length?r.map(({s,si})=>`<article class="card shop"><div class="top"><div class="av" style="background:${s.bg}">${s.e}</div><div class="info"><h3 class="name">${esc(s.n)}</h3><p class="role">${esc(s.c)} · เจ้าของร้าน ${esc(s.o)}</p><span class="badge s-${s.st}">${{open:"เปิดอยู่",busy:"ออเดอร์เยอะ",off:"ปิดวันนี้"}[s.st]}</span></div></div><p class="meta">เวลา ${s.f}–${s.t} น. · ${esc(s.d)}</p><div class="items">${s.it.map((x,ii)=>{if(flt&&!(flt==="sale"?x[3]:x[4]))return"";const k=si+"-"+ii,n=cart[k]||0;return `<div class="it"><div class="ie">${x[0]}</div><div class="ii"><b>${esc(x[1])}</b><span>${x[3]?`<s>${x[2]}</s> <em class="sale">${x[3]} บาท</em> <i class="pct">-${Math.round(100-x[3]/x[2]*100)}%</i>`:x[2]+" บาท"}${x[4]?` <i class="nw">ใหม่</i>`:""}</span></div>${n?`<div class="step"><button data-k="${k}" data-d="-1" aria-label="ลด">−</button><b>${n}</b><button class="plus" data-k="${k}" data-d="1" aria-label="เพิ่ม">+</button></div>`:`<button class="add" data-k="${k}" data-d="1" ${s.st==="off"?"disabled":""}>เพิ่ม</button>`}</div>`}).join("")}</div><div class="act"><button class="btn" data-call="${s.p}|${esc(s.n)}">📞 โทรหาร้าน ${s.p}</button></div></article>`).join(""):`<div class="empty">ไม่พบร้านหรือสินค้าที่ค้นหา<br>ลองคำอื่น เช่น ไข่ นม ไอติม</div>`;
+ cartBar()}
+function bump(e){const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;cart[k]=(cart[k]||0)+ +b.dataset.d;if(cart[k]<=0)delete cart[k];renderShops();if($("#cdlg").open)renderCart()}
+function renderCart(){const ks=Object.keys(cart);if(!ks.length){$("#cdlg").close();return}
+ $("#clines").innerHTML=ks.map(k=>{const[s,i]=k.split("-"),sh=SH[s],it=sh.it[i];return `<div class="it"><div class="ie">${it[0]}</div><div class="ii"><b>${esc(it[1])}</b><span>${esc(sh.n)} · ${pr(it)*cart[k]} บาท</span></div><div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="ลด">−</button><b>${cart[k]}</b><button type="button" class="plus" data-k="${k}" data-d="1" aria-label="เพิ่ม">+</button></div></div>`}).join("");
+ $("#cwal").innerHTML=Object.entries(CP).map(([c,o])=>`<button type="button" class="chip" data-code="${c}">🎟️ ${c} · ${o.d}</button>`).join("");
+ $("#ctotal").innerHTML=`ยอดสินค้า ${total()} บาท`+(coupon?(disc()?`<br><span class="sale">ส่วนลด (${coupon.code}) −${disc()} บาท</span>`:`<br><span class="note">โค้ด ${coupon.code} ยังใช้ไม่ได้ (ต้องซื้อครบ ${coupon.min} บาทหรือสินค้าไม่ตรงเงื่อนไข)</span>`):"")+`<br>ยอดสุทธิ ${net()} บาท <span class="note">(ส่งฟรีในหมู่บ้าน)</span>`}
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+ const s=t==="shop";["#chips",".bar","#list"].forEach(x=>$(x).hidden=s);$("#shops").hidden=!s;$("#schips").hidden=!s;$("#banner").hidden=!s;$("#add").hidden=s;
+ $("#q").placeholder=s?"ค้นหาร้านหรือสินค้า เช่น ไข่ไก่ ไอติม":"ค้นหา เช่น ไฟดับ แอร์ ท่อรั่ว";if(s)renderShops();else{render();cartBar()}}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b)setTab(b.dataset.t)};
+$("#q").oninput=()=>tab==="shop"?renderShops():render();
+$("#schips").onclick=e=>{const f=e.target.closest("[data-f]");if(f){flt=flt===f.dataset.f?"":f.dataset.f;renderShops();return}const b=e.target.closest("[data-c]");if(b){scat=b.dataset.c;if(scat==="ทั้งหมด")flt="";renderShops()}};
+$("#shops").onclick=bump;$("#clines").onclick=bump;
+$("#capply").onclick=()=>applyCode($("#ccode").value);
+$("#ccode").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();applyCode(e.target.value)}};
+$("#cwal").onclick=e=>{const b=e.target.closest("[data-code]");if(b){$("#ccode").value=b.dataset.code;applyCode(b.dataset.code)}};
+$("#cartbar").onclick=()=>{$("#cf").hidden=false;$("#cdone").hidden=true;renderCart();$("#cdlg").showModal()};
+$("#cclose").onclick=()=>$("#cdlg").close();
+$("#cf").onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),by={};
+ Object.entries(cart).forEach(([k,n])=>{const[s,i]=k.split("-");(by[s]=by[s]||[]).push(`${SH[s].it[i][1]} ×${n}`)});
+ const no="A"+(1000+Math.floor(Math.random()*9000)),amt=net(),scan=/สแกน/.test(v.pay);
+ $("#cdone").innerHTML=`<h2>สั่งซื้อเรียบร้อย ✅</h2><p>เลขออเดอร์ ${no} · รวม ${net()} บาท${coupon&&disc()?` (ใช้โค้ด ${coupon.code} ลด ${disc()} บาท)`:""} (${esc(v.pay)})</p>${Object.entries(by).map(([s,l])=>`<p class="meta"><b>${esc(SH[s].n)}</b><br>${esc(l.join(", "))}</p>`).join("")}<p class="meta">${esc(v.way)} · ${esc(v.name)} · ${esc(v.addr)}</p><p class="note">ต้นแบบทดลอง: รายการนี้ยังไม่ได้ถูกส่งไปที่ร้านจริง</p><button class="btn main" id="dclose">ปิด</button>`;
+ $("#dclose").onclick=()=>$("#cdlg").close();
+ Object.keys(cart).forEach(k=>delete cart[k]);coupon=null;$("#cmsg").textContent="";e.target.reset();$("#cf").hidden=true;$("#cdone").hidden=false;if(scan)showQR(amt,no,$("#cdone").innerHTML);renderShops()};
+function drawBanner(){const b=BN[bi];$("#banner").innerHTML=`<button class="bn" style="background:${b.bg}" data-b="${bi}"><b>${b.t}</b><span>${b.s}</span></button><div class="dots">${BN.map((_,i)=>`<i class="${i===bi?"on":""}"></i>`).join("")}</div>`}
+setInterval(()=>{if(tab==="shop"&&!$("#cdlg").open){bi=(bi+1)%BN.length;drawBanner()}},4500);
+$("#banner").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;const x=BN[b.dataset.b];flt=x.f||"";scat="ทั้งหมด";$("#q").value=x.q||"";renderShops();$("#schips").scrollIntoView({behavior:"smooth"})};
+const PAYID="0812345678",PAYNAME="กองทุนหมู่บ้าน (บัญชีตัวอย่าง)";
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
+function ppay(id,amt){const f=(t,v)=>t+String(v.length).padStart(2,"0")+v;const acc=f("00","A000000677010111")+f("01","0066"+id.replace(/^0/,""));const p=f("00","01")+f("01","12")+f("29",acc)+f("58","TH")+f("53","764")+f("54",amt.toFixed(2))+"6304";return p+crc16(p)}
+function showQR(amt,no,html){
+ $("#cdone").innerHTML=`<h2>สแกนจ่ายเพื่อยืนยันออเดอร์</h2><div id="qr" style="justify-self:center;background:#fff;padding:12px;border-radius:12px;min-height:60px"></div><p class="num" style="margin:0;text-align:center">${amt} บาท</p><p class="meta" style="text-align:center">พร้อมเพย์: ${PAYNAME}<br>เลขออเดอร์ ${no}</p><p class="note">เปิดแอปธนาคารแล้วเลือกสแกน QR ได้เลย (ต้นแบบทดลอง ยังไม่ใช่บัญชีจริง)</p><button class="btn main" id="paid">ฉันโอนแล้ว</button>`;
+ try{const q=qrcode(0,"M");q.addData(ppay(PAYID,amt));q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:5,margin:0,scalable:true});const sv=$("#qr svg");sv.style.width="min(240px,65vw)";sv.style.height="auto"}catch(_){$("#qr").textContent="โหลด QR ไม่สำเร็จ"}
+ $("#paid").onclick=()=>{$("#cdone").innerHTML=html;$("#dclose").onclick=()=>$("#cdlg").close()}}
+function openCall(num,name){$("#cname").textContent=name;$("#cnum").textContent=num;$("#calld").showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-call]");if(b){const[n,nm]=b.dataset.call.split("|");openCall(n,nm)}});
+$("#ccopy").onclick=async()=>{const n=$("#cnum").textContent,m=$("#cmsg2");try{await navigator.clipboard.writeText(n);m.textContent="คัดลอกเบอร์แล้ว"}catch(_){const r=document.createRange();r.selectNodeContents($("#cnum"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="เลือกเบอร์ไว้แล้ว กดคัดลอกได้เลย"}};
+$("#cclose2").onclick=()=>$("#calld").close();
+let callT=null,callS="end",callOn={m:0,s:0},callAuto=null,t0=0;
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function callBtns(){const b=$("#phb");
+ if(callS==="ring")b.innerHTML=`<button class="cb end" data-cb="end"><i>📵</i><span>วางสาย</span></button>`;
+ else if(callS==="talk")b.innerHTML=`<button class="cb" data-cb="spk" aria-pressed="${!!callOn.s}"><i>🔊</i><span>เปิดลำโพง</span></button><button class="cb end" data-cb="end"><i>📵</i><span>วางสาย</span></button>`;
+ else b.innerHTML=""}
+function startCall(num,name){callS="ring";callOn={m:0,s:0};t0=Date.now();
+ $("#phn").textContent=name;$("#phnum").textContent=num;$("#phs").textContent="กำลังโทรออก";$("#pav").className="pav r";$("#pht").textContent="กำลังรอสาย…";callBtns();
+ $("#callscr").showModal();clearInterval(callT);
+ callT=setInterval(()=>{if(callS==="ring")$("#pht").textContent="กำลังรอสาย"+".".repeat(1+Math.floor((Date.now()-t0)/500)%3);else if(callS==="talk")$("#pht").textContent=fmt(Date.now()-t0)},250);
+ clearTimeout(callAuto);callAuto=setTimeout(()=>{if(callS==="ring")answer()},6000)}
+function answer(){callS="talk";t0=Date.now();$("#pht").textContent="00:00";$("#phs").textContent="รับสายแล้ว";$("#pav").className="pav";callBtns()}
+function endCall(){if(callS==="end")return;const was=callS;callS="end";clearTimeout(callAuto);clearInterval(callT);$("#phs").textContent="สิ้นสุดการโทร";$("#pht").textContent=was==="talk"?fmt(Date.now()-t0):"ยกเลิกสาย";$("#pav").className="pav";callBtns();setTimeout(()=>{if($("#callscr").open)$("#callscr").close()},1600)}
+$("#phb").onclick=e=>{const b=e.target.closest("[data-cb]");if(!b)return;const a=b.dataset.cb;if(a==="ans")answer();else if(a==="end")endCall();else{const k=a==="mute"?"m":"s";callOn[k]=callOn[k]?0:1;callBtns()}};
+$("#callscr").addEventListener("close",()=>{clearInterval(callT);clearTimeout(callAuto);callS="end"});
+$("#csim").onclick=()=>{const n=$("#cnum").textContent,nm=$("#cname").textContent;$("#calld").close();startCall(n,nm)};
+$("#enter").onclick=()=>{const s=$("#splash");s.classList.add("open");setTimeout(()=>s.remove(),1200)};
+$("#enter").focus();
+drawBanner();chips();render();
+</script>
+</body>
+</html>
